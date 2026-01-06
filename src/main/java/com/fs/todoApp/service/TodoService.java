@@ -21,7 +21,7 @@ public class TodoService {
     }
     public List<Todo> getAllTodos() {
         // TODO Auto-generated method stub
-       return todoRepository.findAll();
+       return todoRepository.findAll().stream().toList();
     }
      // Bob feature: Mark Todo Completed
     public Todo markCompleted(Long id) {
