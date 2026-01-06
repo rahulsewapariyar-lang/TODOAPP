@@ -3,6 +3,7 @@ package com.fs.todoApp.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fs.todoApp.entity.Todo;
+import com.fs.todoApp.repository.TodoRepository;
 import com.fs.todoApp.service.TodoService;
 
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,6 +24,7 @@ import org.springframework.http.HttpStatus;
 public class TaskController {
 
     private final TodoService todoService;
+    private final TodoRepository todoRepository;
 
     @GetMapping("/")
     public String home() {
@@ -41,4 +45,11 @@ public class TaskController {
     public List<Todo> getAllTodos() {
         return todoService.getAllTodos();
     }
+    // Bob feature: Mark completed
+    @PatchMapping("/todos/{id}/complete")
+    public Todo markTodoCompleted(@PathVariable Long id) {
+        return todoService.markCompleted(id);
+    }
+
+    
 }
