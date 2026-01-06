@@ -30,4 +30,8 @@ public class TodoService {
         todo.setCompleted(true);
         return todoRepository.save(todo);
     }  
+    // Charlie feature: Delete Todo
+    public void deleteTodo(Long id) {
+        todoRepository.deleteById(id);
+    }
 }
