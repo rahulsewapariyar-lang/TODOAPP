@@ -3,13 +3,14 @@ package com.fs.todoApp.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fs.todoApp.entity.Todo;
-import com.fs.todoApp.repository.TodoRepository;
+// import com.fs.todoApp.repository.TodoRepository;
 import com.fs.todoApp.service.TodoService;
 
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,7 +25,7 @@ import org.springframework.http.HttpStatus;
 public class TaskController {
 
     private final TodoService todoService;
-    private final TodoRepository todoRepository;
+    // private final TodoRepository todoRepository;
 
     @GetMapping("/")
     public String home() {
@@ -50,6 +51,9 @@ public class TaskController {
     public Todo markTodoCompleted(@PathVariable Long id) {
         return todoService.markCompleted(id);
     }
-
-    
+     // Charlie feature: Delete todo
+    @DeleteMapping("/delete/{id}")
+    public void deleteTodo(@PathVariable Long id) {
+        todoService.deleteTodo(id);
+    } 
 }
