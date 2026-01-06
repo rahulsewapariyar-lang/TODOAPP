@@ -11,7 +11,9 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 
 @RequiredArgsConstructor
@@ -26,8 +28,12 @@ public class TaskController {
     }
 
     @PostMapping("/todos")
-    public Todo addTask(@RequestParam String title) {
-        Todo todo = new Todo(title);
+    public Todo addTask(@RequestBody Todo todo) {
+        if (todo.getTitle() == null || todo.getTitle().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "title is required");
+        }
+        todo.setId(null); // avoid client-supplied IDs
+        todo.setCompleted(todo.isCompleted());
         return todoService.saveTodo(todo);
     }
 
